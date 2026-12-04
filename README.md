@@ -4,7 +4,8 @@ A ComfyUI custom node that loads several images in one node and resizes them wit
 
 The idea for this node is based on the **Load & Resize Image** node from [KJNodes](https://github.com/kijai/ComfyUI-KJNodes) by kijai, extended to load multiple images in a single node.
 
-<!-- Add a screenshot: ![Multi Load & Resize](docs/screenshot.png) -->
+<img width="1055" height="610" alt="image" src="https://github.com/user-attachments/assets/0f75d41d-396e-480d-855e-2b2a7435a706" />
+
 
 ## Features
 

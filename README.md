@@ -114,7 +114,3 @@ ComfyUI-MultiLoadResize/
 ## Credits
 
 Inspired by the **Load & Resize Image** node in [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) by kijai.
-
-## License
-
-Add your license here (for example MIT) and include a `LICENSE` file.

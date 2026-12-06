@@ -203,3 +203,32 @@ class MultiLoadResize:
         blank = torch.zeros((1, 64, 64, 3), dtype=torch.float32)
         outputs += [blank] * (MAX_SLOTS - len(outputs))
         return tuple(outputs)
+
+class ResizeToMegapixels:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "image": ("IMAGE",),
+                "megapixels": ("FLOAT", {"default": 1.0, "min": 0.01, "max": 64.0, "step": 0.01}),
+                "multiple": ("INT", {"default": 8, "min": 1, "max": 512, "step": 1}),
+            }
+        }
+
+    RETURN_TYPES = ("IMAGE", "INT", "INT")
+    RETURN_NAMES = ("image", "width", "height")
+    FUNCTION = "execute"
+    CATEGORY = "image/loaders"
+
+    def execute(self, image, megapixels, multiple):
+        _, h, w, _ = image.shape
+        scale = ((float(megapixels) * 1024 * 1024) / (w * h)) ** 0.5
+        out_w = _round_divisible(w * scale, multiple)
+        out_h = _round_divisible(h * scale, multiple)
+
+        if (out_w, out_h) != (w, h):
+            nchw = image.movedim(-1, 1)
+            nchw = comfy.utils.common_upscale(nchw, out_w, out_h, "lanczos", "disabled")
+            image = nchw.movedim(1, -1)
+
+        return (image, out_w, out_h)        
